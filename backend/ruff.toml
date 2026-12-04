@@ -1,0 +1,14 @@
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E501",   # long strings in prompts and copy are allowed; line length is a style guide only
+    "B008",   # FastAPI's Depends() in defaults is the framework's pattern
+    "UP007",  # keep Optional-style unions consistent with the rest of the codebase
+]
+
+[lint.per-file-ignores]
+"alembic/versions/*" = ["E", "F", "I", "UP", "W"]
+"tests/*" = ["E402"]
